@@ -483,13 +483,13 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "44e7cc28f552b06080785f23fbde980ac538840ed5a0b2e357fedf0fa0a15054",
+      "sha256": "22af60c23ac9f21b17fdbf1abaf1f232c323344f66a95a1da2338ac517ad33ff",
       "link": false,
       "executable": false
     },
     ".codex/hooks/agent_standards.py": {
       "source": "templates/codex-hooks.py",
-      "sha256": "b5a9d53b58deb3ee7268151ef2ec8bca2c4c691385e42ae6a1e0c7f8d112c3d7",
+      "sha256": "45073da61b20d8bcd143b8e09cc393ad3f10c34f47a7d77d70ba3d664e27a7d0",
       "link": false,
       "executable": false
     },
