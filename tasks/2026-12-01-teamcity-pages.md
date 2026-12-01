@@ -23,7 +23,11 @@ writes, cold dry-run and explicit secret-link handling. TeamCity currently has
 98 configurations against its documented 100 limit; this project needs one new
 configuration and the entire migration needs nine.
 The current Kotlin DSL compiles with cached TeamCity APIs and the CI host's
-existing Java 21. Native import and publication remain unverified. The pinned
+existing Java 21. Native import applied source `e74a028a` and the full TeamCity
+chain passed: All Checks #27 (build 6421), Compile #10, Static Checks #27 and
+Unit Tests #27 (175 tests, matching the JUnit import count). Compile retained
+`example/index.html` and `example/assets/` correctly. Publication remains
+unverified and blocked by the dedicated key/Pages source setup. The pinned
 GitHub Ed25519 host key matches the official fingerprint. No Actions checks were
 removed: doing so before the publisher cutover would lose the per-revision
 deployment gate. Independent final review reports no substantive findings.
