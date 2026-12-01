@@ -315,7 +315,7 @@
     },
     ".codex/agent-standards/plugins/teamcity/.claude-plugin/plugin.json": {
       "source": "plugin:teamcity@npomfret/.claude-plugin/plugin.json",
-      "sha256": "490e6ebad552f223ccd3419f11fc7b2d52f79bee2313e04ed7a798b254f0a47f",
+      "sha256": "00b08294c880a353093a3519f102a214c2ef42714e733ac2e198e97be42e7bde",
       "link": false,
       "executable": false
     },
@@ -327,13 +327,13 @@
     },
     ".codex/agent-standards/plugins/teamcity/scripts/teamcity_operations.py": {
       "source": "plugin:teamcity@npomfret/scripts/teamcity_operations.py",
-      "sha256": "b698a446710016c4d248ec6e9db54f1a8ba251503b31f91969b8124e014a9737",
+      "sha256": "61fc9d8cd9f4a8315ffe13170b811298538ac606419110e66fff97b3b6bd903d",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/teamcity/scripts/test_teamcity_operations.py": {
       "source": "plugin:teamcity@npomfret/scripts/test_teamcity_operations.py",
-      "sha256": "eca6f97597bdd6069ea20fdd55ac079fd95de4e2328d2d8e039706f98bab8013",
+      "sha256": "7406db76b130b892f33e083f849e51bed15880ae670f6d505d58b5d4b53a4149",
       "link": false,
       "executable": false
     },
@@ -483,7 +483,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "22af60c23ac9f21b17fdbf1abaf1f232c323344f66a95a1da2338ac517ad33ff",
+      "sha256": "cfc0f4564ed20fc0e12dcd4c853b28e7168bb7e8e92e067789d29080db184473",
       "link": false,
       "executable": false
     },
