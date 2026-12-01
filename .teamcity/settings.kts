@@ -20,8 +20,8 @@ import jetbrains.buildServer.configs.kotlin.triggers.vcs
  * `report processed: N suites, M tests` line should say the same.
  *
  * Deliberately NOT covered, so nobody reads a green light as more than it is:
- *   - live Pages delivery: Deploy (Production) must be verified separately;
- *     GitHub Actions remains the publisher until cutover
+ *   - live static-site delivery: Deploy (Production) must be verified separately;
+ *     Jenkins owns the migrated publisher; this TeamCity project is archived after cutover
  *   - publishing to npm, which is a manual `npm run release`
  *   - any real browser: the React tests render into jsdom
  */
@@ -238,14 +238,14 @@ val deploy = BuildType {
                 set -eu
                 test "%teamcity.build.branch.is_default%" = true
                 mkdir -p secrets
-                ln -s "${'$'}HOME/Library/Mobile Documents/com~apple~CloudDocs/projects/pwa-instructions/pages-deploy" secrets/pages-deploy
-                node scripts/publish-pages.mjs --config .teamcity/pages.json --artifact-directory examples/react/dist --revision %build.vcs.number%
+                ln -s "${'$'}HOME/Library/Mobile Documents/com~apple~CloudDocs/projects/pwa-instructions/site-deploy" secrets/site-deploy
+                node scripts/publish-site.mjs --config .ci/site.json --artifact-directory examples/react/dist --revision %build.vcs.number%
             """.trimIndent()
         }
     }
-    artifactRules = "tmp/logs/publish-pages-*.jsonl => deployment-logs"
+    artifactRules = "tmp/logs/publish-site-*.jsonl => deployment-logs"
     // Trigger added only after the key/source setup and first verified delivery.
-    // Until then pages.yml remains authoritative; nightlies verify without publishing.
+    // The archived TeamCity project preserves its history; Jenkins owns main and nightly runs.
     failureConditions { executionTimeoutMin = 5 }
 }
 

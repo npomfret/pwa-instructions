@@ -1,0 +1,6 @@
+{
+  "host": "pwa-publish@87.106.56.210",
+  "publicUrl": "https://www.snowmonkey.co.uk/pwa-instructions/",
+  "keyFile": "secrets/site-deploy",
+  "knownHostsFile": ".ci/tools-known-hosts"
+}

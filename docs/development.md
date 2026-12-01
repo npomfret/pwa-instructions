@@ -12,7 +12,7 @@
 | `npm run test:ci` | Build the package, then the tests with a JUnit report in `test-reports/`. TeamCity's Unit Tests. |
 | `npm run check:locales`, `npm run check:labels` | The locale and label checks on their own. |
 | `npm run pack:package` | A local npm archive of the package. |
-| `npm run deploy:pages -- --help` | Publish a verified example artifact using explicit configuration and a dedicated SSH key. `--dry-run` is offline; `--check-auth` opens GitHub's write transport without changing any ref or site. |
+| `npm run deploy:site -- --help` | Publish a verified example artifact to the Snowmonkey host using explicit `.ci/site.json`, a dedicated SSH key and a pinned host key. `--dry-run` is offline and needs no private key. |
 
 Logs from the build's checks go to `tmp/`.
 
@@ -20,7 +20,7 @@ Logs from the build's checks go to `tmp/`.
 
 ## CI
 
-- GitHub Actions (`.github/workflows/pages.yml`) runs `npm run check`, checks the committed English guides are current, and deploys the example to GitHub Pages.
-- TeamCity (`.teamcity/`) runs Compile, Static Checks and Unit Tests under the All Checks composite on every push to `main`, and nightly. Check a build with `python3 scripts/teamcity.py status`.
-- TeamCity's Deploy (Production) configuration is prepared to publish the exact verified Compile artifact to the `gh-pages` branch. It has no automatic trigger yet. The Actions workflow remains active until its replacement has passed and the live site has been verified.
-- The manual Jenkins pilot runs the same verification commands. Its separate Pages readiness job checks the built example and a repository-specific deploy key with `--check-auth`; passing proves transport authentication, not branch-policy or live-publication parity. Its key is bound as a temporary file on the CI account's FileVault drive. Actions still owns the live site.
+- Jenkins runs Compile, Static Checks and the serial tests, then publishes that same example artifact at `https://www.snowmonkey.co.uk/pwa-instructions/`. It polls `main` every five minutes and runs a clean nightly at 22:00 Europe/London. Manual builds accept the full current-main SHA; publication rejects a stale SHA when main has advanced.
+- Publishing binds the dedicated `pwa-site-publish` key only in the final stage, on the CI account's FileVault workspace. It sends regular files to a constrained unprivileged receiver; no source or Docker build runs on the host. The public files and source marker must match the verified artifact. A failed public check requests rollback and fails the build.
+- Operations owns the shared pipeline and host configuration in `snowmonkey-proxy-common/jenkins-pilot/README.md`. It retains current and previous releases for rollback, archives source/test/publisher evidence and cleans the workspace and temporary key file.
+- TeamCity's existing `.teamcity/` definitions and build history are retained for recovery; its project is archived after cutover so it does not duplicate the migrated builds. GitHub Actions and Pages are retired only after the new host passes live acceptance.

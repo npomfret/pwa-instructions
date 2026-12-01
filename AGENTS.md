@@ -1,6 +1,6 @@
 # PWA Instructions
 
-An npm package of illustrated installation guides with a framework-free core and React components. The public API and locale modules are contracts; release only through [releasing](docs/releasing.md). The example deploys to GitHub Pages.
+An npm package of illustrated installation guides with a framework-free core and React components. The public API and locale modules are contracts; release only through [releasing](docs/releasing.md). Jenkins publishes the example to the Snowmonkey host using `npm run deploy:site`; see [development and CI](docs/development.md).
 
 [Development and CI](docs/development.md) lists commands and checks. [Guide coverage](docs/guide-coverage.md) records version and source evidence; [authoring](docs/authoring-guides.md) explains guide reuse. Generated `guides/**/install.svg` and `instructions.md` are committed and checked by `npm run check:static`.
 

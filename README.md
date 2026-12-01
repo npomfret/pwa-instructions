@@ -12,7 +12,7 @@ import { InstallInstructions } from 'pwa-instructions/react';
 <InstallInstructions siteUrl="https://your-domain.com" />
 ```
 
-[API and localization](docs/api.md) · [Live example](https://npomfret.github.io/pwa-instructions/) · [Guide coverage and references](docs/guide-coverage.md) · [Authoring guides](docs/authoring-guides.md)
+[API and localization](docs/api.md) · [Live example](https://www.snowmonkey.co.uk/pwa-instructions/) · [Guide coverage and references](docs/guide-coverage.md) · [Authoring guides](docs/authoring-guides.md)
 
 <img src="guides/ios/safari/iphone/layout-1/install.svg" width="280" alt="Four illustrated steps for iPhone Safari: open the Page Menu, tap Share, tap View More, then tap Add to Home Screen." />
 

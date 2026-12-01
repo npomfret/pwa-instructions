@@ -66,6 +66,6 @@ The prose follows `locale`, but control names such as "Share" must match the use
 
 British and US English: the English labels are the British ones (`en` is `en-GB`). `browserLocale: 'en-US'`, or `locale: 'en-US'` on its own, shows the US labels such as "Cast, save, and share" and "Summarize" with the same English prose; register `pwa-instructions/locales/en` to get them. See [Localization](https://github.com/npomfret/pwa-instructions/blob/main/docs/api.md#localization).
 
-[API reference](https://github.com/npomfret/pwa-instructions/blob/main/docs/api.md) · [Live example](https://npomfret.github.io/pwa-instructions/) · [Source](https://github.com/npomfret/pwa-instructions)
+[API reference](https://github.com/npomfret/pwa-instructions/blob/main/docs/api.md) · [Live example](https://www.snowmonkey.co.uk/pwa-instructions/) · [Source](https://github.com/npomfret/pwa-instructions)
 
 MIT licensed.
