@@ -30,5 +30,11 @@ The final source removes the sole Actions workflow and refreshes managed
 configuration through sync.py. Independent review reports no substantive
 findings; generated changes explicitly disable the Apple-only plugin here and
 retain permission policy and hook commands. The targeted sync check passes.
-Remaining acceptance: land this retirement, prove an actual SCM poll builds and
-publishes the new main revision, then record and close this task.
+Retirement is landed and pushed. Actual SCM polling produced successful Jenkins
+build #9 at `7403aaeeb9f5d33e7c338d11ac9779943e9370a7`, with an inspected
+`hudson.triggers.SCMTrigger$SCMTriggerCause`, 178 passing cases, all 44 public
+files verified and the exact independently fetched public marker. Both workspace
+and credential cleanup passed again. Installed trigger readback is `H/5 * * * *`
+and `TZ=Europe/London` with `0 22 * * *`; the nightly timer itself has not yet
+fired. Native machine bootstrap completed with zero failed steps. This task is
+dev-complete; delete it in the separate follow-up commit.
