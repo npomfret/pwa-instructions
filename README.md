@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-See [development and CI](docs/development.md) for checks and [releasing](docs/releasing.md) for publication. The example deploys to GitHub Pages from `main`.
+See [development and CI](docs/development.md) for checks and [releasing](docs/releasing.md) for publication. Jenkins publishes the example from `main` at [the Snowmonkey site](https://www.snowmonkey.co.uk/pwa-instructions/).
 
 ## License
 
