@@ -1,0 +1,5 @@
+{
+  "repository": "git@github.com:npomfret/pwa-instructions.git",
+  "keyFile": "secrets/pages-deploy",
+  "knownHostsFile": ".teamcity/github-known-hosts"
+}

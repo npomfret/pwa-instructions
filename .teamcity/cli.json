@@ -5,7 +5,8 @@
     "Compile",
     "StaticChecks",
     "UnitTests",
-    "AllChecks"
+    "AllChecks",
+    "DeployProduction"
   ],
   "testLegs": [
     "UnitTests"

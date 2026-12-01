@@ -20,7 +20,8 @@ import jetbrains.buildServer.configs.kotlin.triggers.vcs
  * `report processed: N suites, M tests` line should say the same.
  *
  * Deliberately NOT covered, so nobody reads a green light as more than it is:
- *   - the deployed example site: GitHub Actions builds and publishes it to GitHub Pages
+ *   - live Pages delivery: Deploy (Production) must be verified separately;
+ *     GitHub Actions remains the publisher until cutover
  *   - publishing to npm, which is a manual `npm run release`
  *   - any real browser: the React tests render into jsdom
  */
@@ -101,7 +102,7 @@ val compile = BuildType {
     name = "Compile"
     description = "Generate and compile the published package and type-check and bundle the React example; runs no tests."
     checkoutAndInstall("pwa-instructions-compile")
-    artifactRules = logRules
+    artifactRules = "$logRules\nexamples/react/dist/** => example"
     steps {
         script {
             name = "compile"
@@ -206,6 +207,48 @@ val allChecks = BuildType {
     }
 }
 
+val deploy = BuildType {
+    id("DeployProduction")
+    name = "Deploy (Production)"
+    type = BuildTypeSettings.Type.DEPLOYMENT
+    maxRunningBuilds = 1
+    publishArtifacts = PublishMode.ALWAYS
+    params {
+        param("env.TMPDIR", "%system.teamcity.build.tempDir%")
+        param("system.teamcity.build.checkoutDir.expireHours", "0")
+    }
+    vcs {
+        root(DslContext.settingsRoot)
+        checkoutDir = "pwa-instructions-deploy"
+        cleanCheckout = true
+    }
+    dependencies {
+        snapshot(allChecks) { onDependencyFailure = FailureAction.CANCEL; onDependencyCancel = FailureAction.CANCEL }
+        snapshot(compile) { onDependencyFailure = FailureAction.CANCEL; onDependencyCancel = FailureAction.CANCEL }
+        artifacts(compile) {
+            buildRule = sameChain()
+            artifactRules = "example/** => examples/react/dist"
+            cleanDestination = true
+        }
+    }
+    steps {
+        script {
+            name = "Publish verified example"
+            scriptContent = """
+                set -eu
+                test "%teamcity.build.branch.is_default%" = true
+                mkdir -p secrets
+                ln -s "${'$'}HOME/Library/Mobile Documents/com~apple~CloudDocs/projects/pwa-instructions/pages-deploy" secrets/pages-deploy
+                node scripts/publish-pages.mjs --config .teamcity/pages.json --artifact-directory examples/react/dist --revision %build.vcs.number%
+            """.trimIndent()
+        }
+    }
+    artifactRules = "tmp/logs/publish-pages-*.jsonl => deployment-logs"
+    // Trigger added only after the key/source setup and first verified delivery.
+    // Until then pages.yml remains authoritative; nightlies verify without publishing.
+    failureConditions { executionTimeoutMin = 5 }
+}
+
 project {
     description = "Illustrated PWA install guides: an npm package and its React example. " +
         "Static checks and unit tests on every push to main, and nightly."
@@ -222,4 +265,5 @@ project {
     buildType(staticChecks)
     buildType(unitTests)
     buildType(allChecks)
+    buildType(deploy)
 }
