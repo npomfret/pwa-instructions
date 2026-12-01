@@ -73,6 +73,30 @@ test('a rejected push fails publication and produces no success event', async t 
   assert.equal(f.git(['ls-remote', '--heads', f.repository, 'gh-pages']), '');
 });
 
+test('authentication check opens the write transport without changing remote refs or artifacts', async t => {
+  const f = await fixture(t);
+  const sourceDirectory = path.join(f.temporaryRoot, 'source');
+  await mkdir(f.temporaryRoot);
+  f.git(['init', sourceDirectory]);
+  f.git(['-C', sourceDirectory, 'commit', '--allow-empty', '-m', 'source fixture']);
+  const revision = f.git(['-C', sourceDirectory, 'rev-parse', 'HEAD']);
+  assert.equal(f.git(['ls-remote', f.repository]), '');
+  await publishPages({ ...f, checkAuth: true, sourceDirectory, revision }, f.git, f.audit);
+  assert.equal(f.git(['ls-remote', f.repository]), '');
+  assert.equal(await readFile(path.join(f.artifactDirectory, 'index.html'), 'utf8'), 'first version');
+  await assert.rejects(readFile(path.join(f.artifactDirectory, 'build-revision.txt')), { code: 'ENOENT' });
+  assert.ok(f.events.some(event => event.label === 'pages-authentication-verified'));
+  assert.ok(!f.events.some(event => event.label === 'pages-publication-complete'));
+});
+
+test('rejected authentication remains a failure and cannot produce a readiness success', async t => {
+  const f = await fixture(t);
+  const denied = () => { throw new Error('key is read-only'); };
+  await assert.rejects(publishPages({ ...f, checkAuth: true, sourceDirectory: f.temporaryRoot }, denied, f.audit), /read-only/);
+  assert.ok(!f.events.some(event => event.label === 'pages-authentication-verified'));
+  assert.equal(f.git(['ls-remote', f.repository]), '');
+});
+
 test('CLI dry-run works before the secret directory exists', async t => {
   const f = await fixture(t);
   const root = fileURLToPath(new URL('../', import.meta.url));

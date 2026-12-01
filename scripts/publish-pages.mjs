@@ -9,11 +9,12 @@ import { performance } from 'node:perf_hooks';
 
 const HELP = `Publish the verified React example to the GitHub Pages artifact branch.
 
-Usage: node scripts/publish-pages.mjs --config FILE --artifact-directory DIR --revision SHA [--dry-run]
+Usage: node scripts/publish-pages.mjs --config FILE --artifact-directory DIR --revision SHA [--dry-run | --check-auth]
 
 The config selects the repository, explicit SSH key and pinned known-hosts file.
 No personal Git/SSH configuration or agent login is used. --dry-run validates
-inputs without writing files or contacting GitHub. Logs go to tmp/logs/.
+inputs without writing files or contacting GitHub. --check-auth opens the SSH
+write transport with a dry-run push; no ref or site is changed. Logs go to tmp/logs/.
 Example: npm run deploy:pages -- --config .teamcity/pages.json --artifact-directory examples/react/dist --revision <full-SHA> --dry-run
 `;
 
@@ -40,11 +41,18 @@ export function gitRunner({ keyFile, knownHostsFile }, audit) {
   };
 }
 
-export async function publishPages({ repository, artifactDirectory, revision, temporaryRoot, dryRun }, git, audit) {
+export async function publishPages({ repository, artifactDirectory, revision, temporaryRoot, dryRun, checkAuth, sourceDirectory }, git, audit) {
   if (!/^[a-f0-9]{40}$/.test(revision)) throw new Error('A full source revision is required');
   await stat(path.join(artifactDirectory, 'index.html'));
   if (dryRun) {
     audit('pages-publication-planned', { repository, revision, artifactDirectory, branch: 'gh-pages' });
+    return;
+  }
+  if (checkAuth) {
+    if (!sourceDirectory) throw new Error('Explicit source directory is required for the authentication check');
+    git(['-C', sourceDirectory, 'push', '--dry-run', repository,
+      `${revision}:refs/heads/jenkins-pages-auth-probe`]);
+    audit('pages-authentication-verified', { repository, revision, dryRun: true });
     return;
   }
   await mkdir(temporaryRoot, { recursive: true });
@@ -81,9 +89,10 @@ async function main(args) {
   try {
     ({ values } = parseArgs({ args, options: { config: { type: 'string' },
       'artifact-directory': { type: 'string' }, revision: { type: 'string' },
-      'dry-run': { type: 'boolean', default: false }, help: { type: 'boolean' } } }));
+      'dry-run': { type: 'boolean', default: false }, 'check-auth': { type: 'boolean', default: false }, help: { type: 'boolean' } } }));
     if (values.help) { process.stdout.write(HELP); return 0; }
     if (!values.config || !values['artifact-directory'] || !values.revision) throw new Error('Missing required option');
+    if (values['dry-run'] && values['check-auth']) throw new Error('--dry-run and --check-auth are separate modes');
   } catch (error) {
     process.stderr.write(error.message + '\n' + HELP);
     return 2;
@@ -114,7 +123,8 @@ async function main(args) {
     if (git(['-C', root, 'rev-parse', 'HEAD']) !== values.revision) throw new Error('Deployment revision differs from checkout');
     await publishPages({ repository: config.repository,
       artifactDirectory: path.resolve(root, values['artifact-directory']), revision: values.revision,
-      temporaryRoot: path.join(root, 'tmp/pages'), dryRun: values['dry-run'] }, git, audit);
+      temporaryRoot: path.join(root, 'tmp/pages'), dryRun: values['dry-run'],
+      checkAuth: values['check-auth'], sourceDirectory: root }, git, audit);
     return 0;
   } catch (error) {
     audit('pages-publication-failed', { error: { name: error.name, message: error.message, stack: error.stack } });

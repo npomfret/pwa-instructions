@@ -15,3 +15,8 @@ Acceptance: rejected authentication never produces a success event; a successful
 check changes neither remote refs nor artifacts; normal publication and offline
 dry-run behavior remain covered. Tests run serially. Obtain independent review,
 push main and validate the new repository-specific identity from Jenkins.
+
+The implementation passes all seven focused publisher tests serially. Independent
+review found no substantive issues and confirmed reuse of the canonical publisher,
+Git runner and fixture after searching all 26 managed checkouts. The live Jenkins
+check follows delivery of this commit; the site still uses Actions.
