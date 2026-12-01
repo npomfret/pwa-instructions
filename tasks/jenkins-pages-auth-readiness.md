@@ -19,4 +19,10 @@ push main and validate the new repository-specific identity from Jenkins.
 The implementation passes all seven focused publisher tests serially. Independent
 review found no substantive issues and confirmed reuse of the canonical publisher,
 Git runner and fixture after searching all 26 managed checkouts. The live Jenkins
-check follows delivery of this commit; the site still uses Actions.
+check followed delivery of commit `7679f473`: normal Jenkins web build #5 passed
+177 tests and Pages readiness #1 passed the GitHub SSH write-transport dry run.
+The repository-only key was provisioned and imported without distributing the
+operator's credential. The reserved probe ref remains absent; the live Pages
+configuration still uses the existing Actions workflow. The FileVault workspace
+and bound temporary key directory were inspected empty after cleanup. Development
+documentation records what the authentication check proves and its limits.
