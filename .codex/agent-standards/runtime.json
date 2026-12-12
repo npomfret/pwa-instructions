@@ -10,6 +10,7 @@
     "scripting@npomfret": ".codex/agent-standards/plugins/scripting",
     "security-audit@npomfret": ".codex/agent-standards/plugins/security-audit",
     "task-files@npomfret": ".codex/agent-standards/plugins/task-files",
+    "taste-skill@npomfret": ".codex/agent-standards/plugins/taste-skill",
     "teamcity@npomfret": ".codex/agent-standards/plugins/teamcity",
     "testing@npomfret": ".codex/agent-standards/plugins/testing",
     "ui@npomfret": ".codex/agent-standards/plugins/ui",

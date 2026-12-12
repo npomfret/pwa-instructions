@@ -313,6 +313,30 @@
       "link": false,
       "executable": false
     },
+    ".codex/agent-standards/plugins/taste-skill/.claude-plugin/plugin.json": {
+      "source": "plugin:taste-skill@npomfret/.claude-plugin/plugin.json",
+      "sha256": "8f5edac90db7bfef95bf39c754a5290631fa558ee2f53076c69bf1766e1c44e9",
+      "link": false,
+      "executable": false
+    },
+    ".codex/agent-standards/plugins/taste-skill/LICENSE": {
+      "source": "plugin:taste-skill@npomfret/LICENSE",
+      "sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+      "link": false,
+      "executable": false
+    },
+    ".codex/agent-standards/plugins/taste-skill/README.md": {
+      "source": "plugin:taste-skill@npomfret/README.md",
+      "sha256": "0a1462298d03f01109ec39e82320946748c985ff61ad03a09d03432774f595ac",
+      "link": false,
+      "executable": false
+    },
+    ".codex/agent-standards/plugins/taste-skill/skills/design-taste-frontend-v1/SKILL.md": {
+      "source": "plugin:taste-skill@npomfret/skills/design-taste-frontend-v1/SKILL.md",
+      "sha256": "6a49f534eb11a1caf5588606bc64fa024eca5e490bbd5bfc6d4e9ce14182dd71",
+      "link": false,
+      "executable": false
+    },
     ".codex/agent-standards/plugins/teamcity/.claude-plugin/plugin.json": {
       "source": "plugin:teamcity@npomfret/.claude-plugin/plugin.json",
       "sha256": "5b37531658c1cdec2c8ce5a552f228a3fd99ce154418137aa05e517b332fa2aa",
@@ -477,7 +501,7 @@
     },
     ".codex/agent-standards/runtime.json": {
       "source": "project and enabled-plugin configuration",
-      "sha256": "200c7c65e6807aa922ac4a895bd2d2584a5f6ff6a25d99b5ee275a90188a8991",
+      "sha256": "fdc6b5f065134b08c7830bbbda625e3894e80a00ffa1e50f1dbd253dc7f311a3",
       "link": false,
       "executable": false
     },
@@ -501,7 +525,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "1dd030c5c779f13e727d4d458d1a9b37542cbdbf046ee00b4704c1eaa6bfa8cd",
+      "sha256": "aec95407ece11f7f12d24509fe78d5b563c8cb03fe375bd10e4183dd0ca930db",
       "link": false,
       "executable": false
     },
