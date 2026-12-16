@@ -44,7 +44,7 @@
     "typesafe@typesafe-ai": false,
     "browser-testing@npomfret": true,
     "security-audit@npomfret": true,
-    "teamcity@npomfret": true,
+    "teamcity@npomfret": false,
     "ios-ui-testing@npomfret": false,
     "database@npomfret": false,
     "apple-hig@npomfret": false,
@@ -58,7 +58,7 @@
     "workflow@npomfret": true,
     "localization@npomfret": true,
     "apple-shipping@npomfret": false,
-    "jenkins@npomfret": false,
+    "jenkins@npomfret": true,
     "taste-skill@npomfret": true
   },
   "enabledMcpjsonServers": ["webstorm"],
