@@ -1,5 +1,9 @@
 # Deployment
 
+The example site has no dedicated [estate maintenance unit](https://github.com/npomfret/snowmonkey-proxy-common/blob/main/docs/APP-ALERTING.md#deploys-and-planned-work-mute-alerts).
+Publishing static files and restarting shared infrastructure have different
+effects. Coordinate any infrastructure interruption with the operations owner.
+
 - **Package** — use the [npm release procedure](releasing.md) for an
   authorised publication. Check the registry and Git tag if delivery stops
   midway. Published contents require a new version for corrections.
