@@ -44,7 +44,7 @@
     "typesafe@typesafe-ai": false,
     "browser-testing@npomfret": true,
     "security-audit@npomfret": true,
-    "teamcity@npomfret": true,
+    "teamcity@npomfret": false,
     "ios-ui-testing@npomfret": false,
     "database@npomfret": false,
     "apple-hig@npomfret": false,
@@ -59,7 +59,8 @@
     "localization@npomfret": true,
     "apple-shipping@npomfret": false,
     "jenkins@npomfret": false,
-    "taste-skill@npomfret": true
+    "taste-skill@npomfret": true,
+    "ci@npomfret": true
   },
   "enabledMcpjsonServers": ["webstorm"],
   "extraKnownMarketplaces": {

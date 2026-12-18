@@ -67,6 +67,24 @@
       "link": false,
       "executable": false
     },
+    ".codex/agent-standards/plugins/ci/.claude-plugin/plugin.json": {
+      "source": "plugin:ci@npomfret/.claude-plugin/plugin.json",
+      "sha256": "b3fa28d12a29f2d1fce602be36e13d79ae22be6301c18870a0156be2de2af9ee",
+      "link": false,
+      "executable": false
+    },
+    ".codex/agent-standards/plugins/ci/skills/ci-builds/SKILL.md": {
+      "source": "plugin:ci@npomfret/skills/ci-builds/SKILL.md",
+      "sha256": "2c6c5161c546b4cc84b9130cd31ac2325fb857f37b13ef3772fdb14457601110",
+      "link": false,
+      "executable": false
+    },
+    ".codex/agent-standards/plugins/ci/skills/ci/SKILL.md": {
+      "source": "plugin:ci@npomfret/skills/ci/SKILL.md",
+      "sha256": "6baf0c13a99676881f84a16a3eb401cfed8038709e7195be4184d3a4636fa69b",
+      "link": false,
+      "executable": false
+    },
     ".codex/agent-standards/plugins/coding/.claude-plugin/plugin.json": {
       "source": "plugin:coding@npomfret/.claude-plugin/plugin.json",
       "sha256": "594278b866f45a828af923cb96f9946fafe502dcbeccd364352d3887593f50a8",
@@ -337,42 +355,6 @@
       "link": false,
       "executable": false
     },
-    ".codex/agent-standards/plugins/teamcity/.claude-plugin/plugin.json": {
-      "source": "plugin:teamcity@npomfret/.claude-plugin/plugin.json",
-      "sha256": "6a1b0e13cbbfd6e43cd0e08bd5dbcaa7f3203149f70c52a12e2e27725b3fc170",
-      "link": false,
-      "executable": false
-    },
-    ".codex/agent-standards/plugins/teamcity/scripts/teamcity.py": {
-      "source": "plugin:teamcity@npomfret/scripts/teamcity.py",
-      "sha256": "5bad218b70807d75d290293d15c7af7ace4eda992212ca97ba718e7d3f586083",
-      "link": false,
-      "executable": true
-    },
-    ".codex/agent-standards/plugins/teamcity/scripts/teamcity_operations.py": {
-      "source": "plugin:teamcity@npomfret/scripts/teamcity_operations.py",
-      "sha256": "61fc9d8cd9f4a8315ffe13170b811298538ac606419110e66fff97b3b6bd903d",
-      "link": false,
-      "executable": false
-    },
-    ".codex/agent-standards/plugins/teamcity/scripts/test_teamcity_operations.py": {
-      "source": "plugin:teamcity@npomfret/scripts/test_teamcity_operations.py",
-      "sha256": "7406db76b130b892f33e083f849e51bed15880ae670f6d505d58b5d4b53a4149",
-      "link": false,
-      "executable": false
-    },
-    ".codex/agent-standards/plugins/teamcity/skills/teamcity-builds/SKILL.md": {
-      "source": "plugin:teamcity@npomfret/skills/teamcity-builds/SKILL.md",
-      "sha256": "9f43d64afde5afe589b70470233dd7516f76c46fc17a143efc156c73a29ea5af",
-      "link": false,
-      "executable": false
-    },
-    ".codex/agent-standards/plugins/teamcity/skills/teamcity/SKILL.md": {
-      "source": "plugin:teamcity@npomfret/skills/teamcity/SKILL.md",
-      "sha256": "40a16bc6c74e3fbd50f99f811794e289830ddb7dcbed19ab73c05c5309cc4a24",
-      "link": false,
-      "executable": false
-    },
     ".codex/agent-standards/plugins/testing/.claude-plugin/plugin.json": {
       "source": "plugin:testing@npomfret/.claude-plugin/plugin.json",
       "sha256": "eb0c4a302aa59b09b493f9ddc6df965fb70a5b1976cddcf6809ae14f57eae8e1",
@@ -507,7 +489,7 @@
     },
     ".codex/agent-standards/runtime.json": {
       "source": "project and enabled-plugin configuration",
-      "sha256": "fdc6b5f065134b08c7830bbbda625e3894e80a00ffa1e50f1dbd253dc7f311a3",
+      "sha256": "a1ad9f69423985439cc8a9186ec07c753174c56a84385f18404111f8774e98e6",
       "link": false,
       "executable": false
     },
@@ -519,7 +501,7 @@
     },
     ".codex/agents/failure-investigator.toml": {
       "source": ".claude/agents/failure-investigator.md",
-      "sha256": "23622fef746559604faf162bb1f8934ccc672d9726cdc9d4896b7f935e01066b",
+      "sha256": "1dd4678ee32abe214ab5137646da720539048f11447f54a0b273913fb890b514",
       "link": false,
       "executable": false
     },
@@ -531,7 +513,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "5454b4f4c3de36edec18e0a50c4497320f7480c9d48040ef972282570639fa0c",
+      "sha256": "c41d137bfccdbff5bf67f4e9570fe028d16ec0153e72c1474b84ba1d3f8818e5",
       "link": false,
       "executable": false
     },
