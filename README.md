@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-See [development and CI](docs/development.md) for checks and [releasing](docs/releasing.md) for publication. Jenkins publishes the example from `main` at [the Snowmonkey site](https://www.snowmonkey.co.uk/pwa-instructions/).
+See [development and CI](docs/development.md) for checks and [releasing](docs/releasing.md) for publication. The example is published by hand from `main` to [the Snowmonkey site](https://www.snowmonkey.co.uk/pwa-instructions/); see [deployment](docs/deployment.md).
 
 ## License
 

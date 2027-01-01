@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 // Node's built-in `--test-reporter=junit` emits bare <testcase> elements directly under
 // <testsuites> when the tests are top-level (no `describe`), which is how this repo writes
-// them. TeamCity parses that file successfully and then reports "0 suites" — a silent
-// no-op that looks like working test reporting. Wrap those orphans in a single <testsuite>
-// so the results are actually recorded.
+// them. A report reader that expects suites then finds none, or records every test without a
+// suite name. Wrap those orphans in a single named <testsuite>.
 //
 // Vitest nests correctly and never needs this.
 
@@ -37,16 +36,15 @@ const tail = xml.slice(close);
 const tests = (body.match(/<testcase[\s>]/g) ?? []).length;
 const failures = (body.match(/<failure[\s>]/g) ?? []).length;
 
-// Everything lands in one <testsuite> because Node's reporter records no source file
-// (`classname` is the literal string "test" for every case), so two tests sharing a name are
-// indistinguishable and TeamCity keeps one. That under-counts the suite silently — the build
-// stays green and simply reports fewer tests than ran. Refuse to emit an ambiguous report.
+// `classname` is the literal string "test" for every case, so two tests sharing a name cannot
+// be told apart. CI follows a test from build to build by class and name, not suite. Refuse to
+// emit an ambiguous report.
 const names = [...body.matchAll(/<testcase\s[^>]*\bname="([^"]*)"/g)].map((m) => m[1]);
 const duplicates = [...new Set(names.filter((n, i) => names.indexOf(n) !== i))];
 if (duplicates.length > 0) {
   throw new Error(
-    `junit-wrap: ${suiteName} has ${duplicates.length} duplicate test name(s), which TeamCity ` +
-      `would silently collapse. Rename so each is unique: ${duplicates.join(', ')}`,
+    `junit-wrap: ${suiteName} has ${duplicates.length} duplicate test name(s), which a ` +
+      `report cannot tell apart. Rename so each is unique: ${duplicates.join(', ')}`,
   );
 }
 
