@@ -10,8 +10,24 @@ Read `docs/ci.md` first. Identify the active provider, configuration owner, pipe
 - Publish reports and diagnostic evidence on failure. Preserve the original failure through cleanup. Validate the pipeline with the documented tools, then confirm the changed jobs actually ran at the intended revision. Use `deployment` before a change or push that can ship.
 - Update the project runbook when ownership, triggers, commands or evidence change.
 
-What a CI build on the estate's build machine may run, whichever CI server
-schedules it.
+What a CI build on an estate runner may run, whichever CI server schedules it.
+
+### Build storage
+
+- Identify the executor from the CI runner label and its configured storage
+  root. On the estate build Mac, put every file the build creates on the
+  `CORSAIR2TB` external volume. This includes the checkout and build outputs,
+  temporary files, caches, simulator and container data, logs and reports.
+  On other runners use their configured storage roots. Keep machine-specific
+  paths in the shared runner configuration.
+- Before creating the workspace, verify that the configured volume is mounted
+  and writable and has enough free space for the build's peak usage, including
+  concurrent builds. Every runner has finite capacity. Fail early if the mount
+  or headroom is missing. A build on the Mac must never fall back to the
+  internal drive.
+- Bound build caches and artifact retention. Publish required reports and
+  diagnostics, then remove run-owned files on success and failure. Shared
+  cache cleanup belongs to the runner owner.
 
 ### What may run
 
