@@ -69,7 +69,7 @@
     },
     ".codex/agent-standards/plugins/buildboard/.claude-plugin/plugin.json": {
       "source": "plugin:buildboard@npomfret/.claude-plugin/plugin.json",
-      "sha256": "97bb1c162673177fc5ab82c62239b1f0e220a737002b9a4caa11ab0752d606d3",
+      "sha256": "cfc34b5dda5b88df338608e5ab3a1f9630c1f070fb24f7acb3afa95c4dcac839",
       "link": false,
       "executable": false
     },
@@ -81,13 +81,13 @@
     },
     ".codex/agent-standards/plugins/buildboard/skills/buildboard-builds/SKILL.md": {
       "source": "plugin:buildboard@npomfret/skills/buildboard-builds/SKILL.md",
-      "sha256": "78d95efe4a858c2b0c6bf42b761a5b9685a61b5b46fae4d2017cce7524119b9b",
+      "sha256": "6683bcd69fa58fd81aa7979d7f98a33aff4c671c348703f189474fee93b2f3c0",
       "link": false,
       "executable": false
     },
     ".codex/agent-standards/plugins/buildboard/skills/buildboard-projects/SKILL.md": {
       "source": "plugin:buildboard@npomfret/skills/buildboard-projects/SKILL.md",
-      "sha256": "d0f4f3521d5853d23a0c5fa22a43fabef110279f8a08c1178ddad3b1d83c1b2a",
+      "sha256": "6bcd7004388aedfbc232a7ad6529993f537492fc217e2c59be6740ac551986f9",
       "link": false,
       "executable": false
     },
@@ -537,7 +537,7 @@
     },
     ".codex/hooks.json": {
       "source": "templates/codex-hooks.py",
-      "sha256": "bbc9f197006c9ef12d45510df31c18e943712e6cfdac8a2c6936ba3a313ad03b",
+      "sha256": "094032c23af48a0349f0c591b89a7ebbbb4089ba8ecc09bcd00d88db64415bbb",
       "link": false,
       "executable": false
     },

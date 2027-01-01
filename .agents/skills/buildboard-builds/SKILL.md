@@ -1,11 +1,11 @@
 ---
 name: buildboard-builds
-description: Use for this project's builds on Buildboard, the estate CI server that is replacing Jenkins project by project, including whether a push is green, watching a build, why it failed, whether a test is new, flaky or long broken, and rerunning or cancelling. Not for creating or editing pipelines, or for work that has nothing to do with builds.
+description: Use for this project's builds on Buildboard, the estate's CI server, including whether a push is green, watching a build, why it failed, whether a test is new, flaky or long broken, and rerunning or cancelling. Not for creating or editing pipelines, or for work that has nothing to do with builds.
 ---
 
 Buildboard builds each push to the default branch. Use its MCP tools (server `buildboard`). `projectId` is the GitHub repository name, except that `energy-dashboard` is `energy-stats`.
 
-**Jenkins stays the authority** for every project except `buildboard` itself, until the project's `docs/ci.md` names Buildboard instead. Buildboard may run fewer jobs. Say "on Buildboard" in every answer. Where Jenkins is the authority, never call a commit verified because Buildboard passed it.
+**Buildboard is the estate's only CI.** It runs no deploy, ship or release job, no job that needs a secret, and not every Mac, simulator or Docker job, so a commit it passed is verified only for the jobs it ran. Name any job the project needs that Buildboard did not run.
 
 ## Is this push green?
 

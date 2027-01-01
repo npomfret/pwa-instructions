@@ -1,7 +1,7 @@
 {
   "name": "buildboard",
   "description": "The owner's Buildboard CI server: its tools, reading and rerunning a project's builds, and how it builds one",
-  "version": "1.0.5",
+  "version": "1.0.7",
   "author": {
     "name": "npomfret"
   }

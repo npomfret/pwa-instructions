@@ -1,11 +1,11 @@
 ---
 name: buildboard-projects
-description: Use when adding a project to Buildboard or changing how Buildboard builds this one, including its definition file, jobs, steps, timeouts, labels, locks, dependencies and which runner a job needs. Not for Jenkins pipelines, and not for reading build results (use buildboard-builds for those).
+description: Use when adding a project to Buildboard or changing how Buildboard builds this one, including its definition file, jobs, steps, timeouts, labels, locks, dependencies and which runner a job needs. Not for reading build results (use buildboard-builds for those).
 ---
 
 A project's build on Buildboard is `deploy/projects/<id>.json` in the `npomfret/buildboard` repository (`~/projects/buildboard`), not in the project being built. Change it there, in a worktree, under that repository's rules, and only when the task asks for it.
 
-Read `docs/projects.md` of that repository first, as it is on `origin/main`. It is the authority on adding a project, what runs on Linux or the Mac, labels, automatic builds, how it differs from Jenkins, and which jobs are left out and why. The schema is `packages/contract/src/definition.ts`.
+Read `docs/projects.md` of that repository first, as it is on `origin/main`. It is the authority on adding a project, what runs on Linux or the Mac, labels, automatic builds, and which jobs are left out and why. The schema is `packages/contract/src/definition.ts`.
 
 What Buildboard does not do, so do not design around it:
 
