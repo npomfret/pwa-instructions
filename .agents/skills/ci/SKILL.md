@@ -15,16 +15,23 @@ What a CI build on an estate runner may run, whichever CI server schedules it.
 ### Build storage
 
 - Identify the executor from the CI runner label and its configured storage
-  root. On the estate build Mac, put every file the build creates on the
-  `CORSAIR2TB` external volume. This includes the checkout and build outputs,
-  temporary files, caches, simulator and container data, logs and reports.
-  On other runners use their configured storage roots. Keep machine-specific
-  paths in the shared runner configuration.
-- Before creating the workspace, verify that the configured volume is mounted
-  and writable and has enough free space for the build's peak usage, including
-  concurrent builds. Every runner has finite capacity. Fail early if the mount
-  or headroom is missing. A build on the Mac must never fall back to the
-  internal drive.
+  root, and put every file the build creates under that root. This includes
+  the checkout and build outputs, temporary files, caches, simulator and
+  container data, logs and reports. On the estate build Mac the root is on the
+  `CORSAIR2TB` external volume. Other runners, including owner laptops, use
+  their own configured roots. Keep machine-specific paths in the shared runner
+  configuration.
+- The one exception is a job the CI configuration deliberately places on an
+  internal root because macOS blocks it on removable storage, such as ad-hoc
+  signed simulator or Mac Catalyst apps and `xcodebuild test`. Record the reason
+  beside that placement in the pipeline library or runner definition, and keep
+  the placement as narrow as the reason. A provider that cannot place a job
+  this way does not run it.
+- Before creating the workspace, verify that the configured root's volume is
+  mounted and writable and has enough free space for the build's peak usage,
+  including concurrent builds. Every runner has finite capacity. Fail early if
+  the mount or headroom is missing. Never fall back to another volume when the
+  configured one is missing.
 - Bound build caches and artifact retention. Publish required reports and
   diagnostics, then remove run-owned files on success and failure. Shared
   cache cleanup belongs to the runner owner.

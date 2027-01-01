@@ -9,6 +9,11 @@ url = "http://127.0.0.1:64542/stream"
 env_http_headers = { "IJ_MCP_SERVER_PROJECT_PATH" = "PWD" }
 disabled_tools = ["execute_terminal_command", "execute_run_configuration", "execute_tool", "run_inspection_kts", "build_project", "apply_patch", "create_new_file", "reformat_file"]
 
+[mcp_servers."plugin_buildboard_buildboard"]
+url = "https://buildboard.snowmonkey.co.uk/mcp"
+http_headers_helper = "f=\"$HOME/Library/Mobile Documents/com~apple~CloudDocs/projects/buildboard/access-token\"; t=$(cat \"$f\" 2>/dev/null); if [ -z \"$t\" ]; then echo \"Buildboard: no token in $f. Sign this Mac in to iCloud Drive and let the file download, or ask the owner. Do not create or copy a token.\" >&2; exit 1; fi; printf '{\"Authorization\":\"Bearer %s\"}\\n' \"$t\""
+enabled_tools = ["get_overview", "get_queue", "list_projects", "list_project_activity", "get_project_statistics", "list_runners", "list_builds", "get_build", "get_build_failures", "wait_for_build", "get_job_log", "list_tests", "get_test", "get_test_history", "trigger_build", "rerun_build"]
+
 [mcp_servers."plugin_playwright_playwright"]
 default_tools_approval_mode = "approve"
 command = "npx"

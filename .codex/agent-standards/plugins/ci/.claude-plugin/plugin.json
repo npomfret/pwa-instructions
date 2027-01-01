@@ -1,7 +1,7 @@
 {
   "name": "ci",
   "description": "Continuous integration configuration and build operations using the project CI runbook",
-  "version": "1.0.3",
+  "version": "1.0.8",
   "author": {
     "name": "npomfret"
   }

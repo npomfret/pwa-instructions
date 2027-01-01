@@ -3,6 +3,7 @@
     "auditing@npomfret": ".codex/agent-standards/plugins/auditing",
     "browser-testing@npomfret": ".codex/agent-standards/plugins/browser-testing",
     "browser@npomfret": ".codex/agent-standards/plugins/browser",
+    "buildboard@npomfret": ".codex/agent-standards/plugins/buildboard",
     "ci@npomfret": ".codex/agent-standards/plugins/ci",
     "coding@npomfret": ".codex/agent-standards/plugins/coding",
     "frontend-design@claude-plugins-official": ".codex/agent-standards/plugins/frontend-design",

@@ -12,4 +12,6 @@ Read `docs/ci.md` first for the active job, permitted operations, credentials an
 5. Use the supported wait command where available. After an ambiguous response inspect the queue and recent runs before retrying. A wait timeout does not cancel the build.
 6. Report the run URL or ID, revision, failed jobs, decisive evidence and coverage gaps. A green run covers only the jobs it actually executed at that revision.
 
+With the `buildboard-builds` skill, `docs/ci.md` still decides which provider verifies a commit.
+
 *Generated from `npomfret/agent-standards`. Edit the standard there, not this copy.*

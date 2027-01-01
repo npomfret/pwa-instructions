@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "buildboard": {
+      "type": "http",
+      "url": "https://buildboard.snowmonkey.co.uk/mcp",
+      "headersHelper": "f=\"$HOME/Library/Mobile Documents/com~apple~CloudDocs/projects/buildboard/access-token\"; t=$(cat \"$f\" 2>/dev/null); if [ -z \"$t\" ]; then echo \"Buildboard: no token in $f. Sign this Mac in to iCloud Drive and let the file download, or ask the owner. Do not create or copy a token.\" >&2; exit 1; fi; printf '{\"Authorization\":\"Bearer %s\"}\\n' \"$t\""
+    }
+  }
+}
